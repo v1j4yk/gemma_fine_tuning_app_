@@ -71,6 +71,29 @@ class GemmaService {
         'required': ['size'],
       },
     ),
+    Tool(
+      name: 'change_app_title',
+      description: 'Change application title',
+      parameters: {
+        'type': 'object',
+        'properties': {
+          'title': {'type': 'string'},
+        },
+        'required': ['title'],
+      },
+    ),
+    Tool(
+      name: 'show_alert',
+      description: 'Show alert dialog',
+      parameters: {
+        'type': 'object',
+        'properties': {
+          'title': {'type': 'string'},
+          'message': {'type': 'string'},
+        },
+        'required': ['title', 'message'],
+      },
+    ),
   ];
 
   Future<void> init() async {
@@ -80,7 +103,7 @@ class GemmaService {
     if (!isInstalled) {
       await FlutterGemma.installModel(
         modelType: ModelType.functionGemma,
-      ).fromAsset('models/functiongemma-fine-tuned.task').install();
+      ).fromAsset('models/orchestrix-actions.task').install();
     }
 
     // Create model instance

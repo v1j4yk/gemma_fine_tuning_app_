@@ -1,9 +1,12 @@
 import 'app_state.dart';
 
+typedef AlertCallback = void Function(String title, String message);
+
 class UIDispatcher {
   final AppState state;
+  final AlertCallback? onShowAlert;
 
-  UIDispatcher(this.state);
+  UIDispatcher(this.state, {this.onShowAlert});
 
   Future<String> execute(String name, Map<String, dynamic> args) async {
     switch (name) {
@@ -38,6 +41,23 @@ class UIDispatcher {
           return 'Text size changed to $size';
         }
         return 'Missing size parameter';
+
+      case 'change_app_title':
+        final title = args['title'] as String?;
+        if (title != null) {
+          state.setAppTitle(title);
+          return 'App title changed to $title';
+        }
+        return 'Missing title parameter';
+
+      case 'show_alert':
+        final title = args['title'] as String?;
+        final message = args['message'] as String?;
+        if (title != null && message != null) {
+          onShowAlert?.call(title, message);
+          return 'Alert shown: $title';
+        }
+        return 'Missing title or message parameter';
 
       default:
         return 'Unknown function: $name';

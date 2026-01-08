@@ -7,6 +7,11 @@ class AppState extends ChangeNotifier {
   double textSize = 16;
   String appTitle = 'FunctionGemma UI';
 
+  void setAppTitle(String title) {
+    appTitle = title;
+    notifyListeners();
+  }
+
   void setTheme(String theme) {
     themeMode = switch (theme) {
       'dark' => ThemeMode.dark,

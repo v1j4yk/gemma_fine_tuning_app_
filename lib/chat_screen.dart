@@ -19,6 +19,22 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _isProcessing = false;
   final ScrollController _scrollController = ScrollController();
 
+  void _showAlertDialog(String title, String message) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _addMessage(String text, bool isUser) {
     setState(() {
       _messages.add(ChatMessage(text: text, isUser: isUser));
@@ -75,34 +91,16 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              const Text(
-                '+',
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w300,
-                ),
-              ),
-              const SizedBox(width: 8),
-              // Gemma logo
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFFF6F00), Color(0xFFFFCA28)],
-                  ),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Text(
-                  'Gemma',
-                  style: TextStyle(
+              const SizedBox(width: 12),
+              Flexible(
+                child: Text(
+                  state.appTitle,
+                  style: const TextStyle(
                     color: Colors.white,
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    fontSize: 16,
                   ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
@@ -182,6 +180,8 @@ class _ChatScreenState extends State<ChatScreen> {
             _buildExampleCard('📝', 'Make text larger', isDark),
             _buildExampleCard('🌙', 'Switch to dark theme', isDark),
             _buildExampleCard('✨', 'Change text color to white', isDark),
+            _buildExampleCard('📱', 'Rename the app to My App', isDark),
+            _buildExampleCard('🔔', 'Show alert: Welcome - Hello!', isDark),
           ],
         ),
       ),
@@ -379,7 +379,10 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _handleSubmit(String text) async {
     if (text.trim().isEmpty) return;
 
-    final dispatcher = UIDispatcher(context.read<AppState>());
+    final dispatcher = UIDispatcher(
+      context.read<AppState>(),
+      onShowAlert: _showAlertDialog,
+    );
 
     controller.clear();
     _addMessage(text, true);
